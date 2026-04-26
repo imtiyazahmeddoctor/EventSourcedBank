@@ -1,0 +1,50 @@
+## .NET build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+.vscode/
+
+## NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+
+## Test output
+[Tt]est[Rr]esult*/
+coverage/
+*.coverage
+*.coveragexml
+
+## Docker
+.env
+.env.local
+*.local.yml
+
+## macOS
+.DS_Store
+
+## JetBrains
+*.DotSettings.user
+
+## dotnet tools
+.config/

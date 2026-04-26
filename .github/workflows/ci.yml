@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-test:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Unit tests (Domain)
+        run: dotnet test tests/EventSourcedBank.Domain.Tests --no-build --configuration Release --verbosity normal
+
+      - name: Unit tests (Application)
+        run: dotnet test tests/EventSourcedBank.Application.Tests --no-build --configuration Release --verbosity normal
+
+      - name: Integration tests (Testcontainers)
+        run: dotnet test tests/EventSourcedBank.Integration.Tests --no-build --configuration Release --verbosity normal
+        env:
+          DOCKER_HOST: unix:///var/run/docker.sock
+
+  docker-build:
+    name: Docker Image
+    runs-on: ubuntu-latest
+    needs: build-test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API image
+        run: docker build -f src/EventSourcedBank.Api/Dockerfile -t eventsourcedbank-api:${{ github.sha }} .
