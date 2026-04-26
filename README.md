@@ -145,7 +145,7 @@ Each of these is a deliberate scope decision, not an oversight.
 
 ## About
 
-Built by **Imtiyaz Ahmed** — Senior Software Specialist, DP World Dubai — as part of a 6-month portfolio project to demonstrate full-stack + event-driven architecture skills.
+Built by **Imtiyaz Ahmed** — Senior Software Specialist, DP World Dubai.To demonstrate full-stack + event-driven architecture skills.
 
 Companion projects: [SmartPort](#), [SecureGate AI](#), [DevMate](#), and more at [github.com/imtiyazahmeddoctor](https://github.com/imtiyazahmeddoctor).
 
